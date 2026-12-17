@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>تدريب الوعي الأمني — ماذا يعرف الموقع عنك؟</title>
+<link rel="stylesheet" href="assets/app.css?v=6">
+</head>
+<body dir="rtl">
+
+<div id="permModal" class="perm-backdrop" role="dialog" aria-modal="true" aria-labelledby="permSite">
+  <div class="perm-card">
+    <div class="perm-head">
+      <div class="perm-lock" aria-hidden="true">🔒</div>
+      <div style="min-width:0">
+        <div class="perm-site" id="permSite">newtech202643562.github.io</div>
+        <div class="perm-ask">عايز يعرف: موقعك، كاميرتك</div>
+      </div>
+    </div>
+    <div class="perm-line">اللي تسمح بيه بيظهر على شاشة المدرب. اللي تمنعه مبيتسجلش.</div>
+    <div class="perm-actions">
+      <button class="btn primary" id="permAllow">سماح</button>
+      <button class="btn" id="permDeny">منع</button>
+    </div>
+    <div class="perm-note" id="permNote">لو ضغطت «سماح» هيظهر طلب المتصفح الحقيقي.</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <h1>ماذا يعرف عنك الموقع قبل أن تضغط «سماح»؟</h1>
+    <p class="sub">كل ما في هذه الصفحة يُقرأ من متصفحك الآن. اضغط «سماح» في النافذة وشوف.</p>
+  </header>
+
+  <section class="card">
+    <h2>ما يُعرف عنك بدون أي إذن</h2>
+    <div class="grid2">
+      <div class="box">
+        <div class="box-h">الشبكة</div>
+        <div class="kv" id="netKv"><span class="k">الحالة</span><span class="v">بانتظار السماح</span></div>
+      </div>
+      <div class="box">
+        <div class="box-h">بصمة المتصفح</div>
+        <div class="kv" id="fpKv"><span class="k">الحالة</span><span class="v">بانتظار السماح</span></div>
+      </div>
+    </div>
+    <p class="hint" id="fpHint">هذه القيم لا تحتاج موافقة: تُقرأ بمجرد فتح الصفحة.</p>
+  </section>
+
+  <section class="card">
+    <h2>خمس ثوانٍ</h2>
+    <p class="hint">لو سمحت بالكاميرا، التسجيل يبدأ وحده ويعرض لك الفيديو. الفيديو لا يخرج من جهازك.</p>
+    <div id="recWrap" class="media-row"></div>
+    <p class="hint" id="recMsg">بانتظار السماح</p>
+    <button class="btn small" id="btnRec">أعد التسجيل</button>
+  </section>
+
+  <section class="card">
+    <h2>موقعك الدقيق</h2>
+    <div class="kv" id="geoKv"><span class="k">الحالة</span><span class="v">بانتظار السماح</span></div>
+    <p class="hint" id="geoHint">الإذن يطلب مرة واحدة، ثم يحفظه المتصفح للموقع.</p>
+  </section>
+
+  <section class="card">
+    <h2>صورة وبياناتها المخفية</h2>
+    <div class="row">
+      <label class="btn small">اختر صورة<input id="photoInput" type="file" accept="image/*" style="display:none"></label>
+      <button class="btn small" id="btnClean" disabled>نسخة منظّفة</button>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div id="photoWrap" class="media-row"></div>
+      <div class="kv" id="exifKv"><span class="k">الحالة</span><span class="v">لم تُختر صورة</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>كلمة المرور والتسريبات</h2>
+    <input id="pwInput" type="password" placeholder="اكتب كلمة للتجربة (مش كلمتك الحقيقية)" autocomplete="off">
+    <div class="row" style="margin-top:8px">
+      <button class="btn small" id="btnPw">حلّل</button>
+      <span class="pill" id="pwPill">—</span>
+      <div class="bar"><i id="pwBar"></i></div>
+    </div>
+    <div class="kv" id="pwKv"></div>
+    <p class="hint">لا تُرسل الكلمة. يخرج أول ٥ حروف من بصمة SHA-1 فقط لفحص التسريبات.</p>
+  </section>
+
+  <section class="card">
+    <h2>رابط أو رسالة مشكوك فيها</h2>
+    <input id="urlInput" type="text" dir="ltr" placeholder="https://example.com/login" style="text-align:left">
+    <div class="row" style="margin-top:8px"><button class="btn small" id="btnUrl">افحص الرابط</button></div>
+    <textarea id="mailInput" placeholder="أو الصق نص رسالة هنا" style="margin-top:10px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn small" id="btnMail">افحص الرسالة</button></div>
+    <div class="kv" id="chkOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>حقيقي أم مزيّف؟</h2>
+    <p class="hint">اضغط على أي حالة وشوف الجواب فورًا.</p>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>محاكاة تصيّد</h2>
+    <p class="hint">صفحة دخول وهمية. ما تكتبه لا يُرسل ولا يُخزَّن.</p>
+    <button class="btn primary" id="btnPhish">افتح صفحة الدخول</button>
+    <p class="hint" id="phishNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>بياناتك</h2>
+    <p class="hint" id="dataLine">لو سمحت، تظهر بياناتك على شاشة المدرب في الجلسة وتُمسح بعدها.</p>
+    <button class="btn danger" id="btnDelete">حذف بياناتي الآن</button>
+  </section>
+
+  <footer class="foot">
+    <div>محتوى تدريبي — لا يُستخدم لجمع بيانات حقيقية.</div>
+    <div id="footTrainer"></div>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/media.js"></script>
+<script src="assets/learn.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
