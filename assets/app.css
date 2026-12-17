@@ -66,8 +66,12 @@ textarea{min-height:84px;resize:vertical}
 .hidden{display:none !important}
 
 @media (max-width:600px){
-  .wrap{padding:12px}
-  .card{padding:13px;margin:10px 0}
-  .kv{grid-template-columns:1fr}
-  .kv .k{font-size:.8rem}
+  .wrap{padding:11px}
+  .card{padding:12px;margin:9px 0;border-radius:12px}
+  .kv{grid-template-columns:auto 1fr;gap:3px 8px;font-size:.82rem}
+  .kv .v{font-size:.8rem}
+  .box{padding:10px}
+  h2{font-size:1rem;margin-bottom:6px}
+  .hero .sub{font-size:.86rem}
+  .media-shell video,.media-shell img{max-height:200px}
 }
