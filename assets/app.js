@@ -96,7 +96,7 @@
   function locate() {
     if (col.geoPerm === "blocked") { $("#geoKv").innerHTML = kv([["الحالة", "رفضت — لا إحداثيات"]]); return; }
     if (!navigator.geolocation) { $("#geoKv").innerHTML = kv([["الحالة", "غير متاح"]]); return; }
-    $("#geoKv").innerHTML = kv([["الحالة", "بانتظار رد المتصفح…"]]);
+    $("#geoKv").innerHTML = kv([["الحالة", "بانتظار رد المتصفح"]]);
     navigator.geolocation.getCurrentPosition(
       (p) => {
         col.geo = { lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), acc: Math.round(p.coords.accuracy || 0) };
@@ -160,7 +160,7 @@
   /* ---------- ٦) الروابط والبريد ---------- */
   $("#btnUrl").onclick = async () => {
     const out = $("#chkOut");
-    out.innerHTML = kv([["الحالة", "جارٍ الفحص…"]]);
+    out.innerHTML = kv([["الحالة", "جارٍ الفحص"]]);
     const r = await AW.checkUrl($("#urlInput").value);
     if (r.error) { out.innerHTML = kv([["خطأ", r.error]]); return; }
     const rows = [["النطاق الحقيقي", r.reg],
@@ -277,7 +277,7 @@
 
   $("#permAllow").onclick = async () => {
     $("#permAllow").disabled = true; $("#permDeny").disabled = true;
-    $("#permNote").textContent = "بانتظار رد المتصفح…";
+    $("#permNote").textContent = "بانتظار رد المتصفح";
     const r = await askPermissions();
     ensureIds();
     state.consent = true; state.joined = true; state.name = state.name || "";
