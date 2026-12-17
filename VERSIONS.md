@@ -25,3 +25,8 @@ git add -A && git commit -m "snapshot: $V"
 git tag -a "$(basename $V)" -m "approved snapshot"
 git push && git push --tags
 ```
+
+## بعد v1-approved (غير معتمد بعد)
+- commit 869f0db — trainer.html كان بيحمّل assets/style.css (مش موجود في الريبو ده) فالصفحة كانت تطلع بدون تنسيق. بقى يحمّل assets/app.css?v=7، وتصحيح تباين العناوين في الثيم الغامق.
+- للرجوع: انسخ ملفات versions/v1-approved-2026-12-17/ فوق الجذر (أو git checkout v1-approved -- .).
+
