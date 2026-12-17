@@ -4,14 +4,15 @@
 
 | النسخة | التاريخ | المجلد | الحالة |
 |---|---|---|---|
-| v1-approved | 2026-12-17 | `versions/v1-approved-2026-12-17/` | معتمدة (الصفحة الرسمية) |
+| v1-approved | 2026-12-17 | `versions/v1-approved-2026-12-17/` | تاريخية فقط — فيها باج CSS في اللوحة، متستخدمش للرجوع |
+| **v1-approved-fixed** | 2026-12-17 | `versions/v1-approved-fixed-2026-12-17/` | **معتمدة — المرجع الحالي للرجوع** |
 
 ## إزاي نرجّع لنسخة معتمدة
 
 ```bash
 # من جذر الريبو
-cp -a versions/v1-approved-2026-12-17/. .
-git add -A && git commit -m "rollback to v1-approved" && git push
+cp -a versions/v1-approved-fixed-2026-12-17/. .
+git add -A && git commit -m "rollback to v1-approved-fixed" && git push
 ```
 
 ## إزاي نعمل نسخة معتمدة جديدة
@@ -26,7 +27,9 @@ git tag -a "$(basename $V)" -m "approved snapshot"
 git push && git push --tags
 ```
 
-## بعد v1-approved (غير معتمد بعد)
-- commit 869f0db — trainer.html كان بيحمّل assets/style.css (مش موجود في الريبو ده) فالصفحة كانت تطلع بدون تنسيق. بقى يحمّل assets/app.css?v=7، وتصحيح تباين العناوين في الثيم الغامق.
-- للرجوع: انسخ ملفات versions/v1-approved-2026-12-17/ فوق الجذر (أو git checkout v1-approved -- .).
+## الفرق بين v1-approved و v1-approved-fixed
+- commit 869f0db — trainer.html كان بيحمّل `assets/style.css` وهو مش موجود في الريبو ده، فصفحة اللوحة كانت تطلع بدون تنسيق والعناوين غامقة على خلفية غامقة. بقى يحمّل `assets/app.css?v=7`، وتصحيح تباين العناوين في الثيم الغامق.
+- v1-approved-fixed = v1-approved + التصليح ده. أي رجوع يتم ليها، مش للأولى.
+- لوحة المدرب غامقة وصفحة المتدربين فاتحة — ده مقصود، وميتغيّرش من غير موافقة.
+
 
